@@ -34,3 +34,10 @@ do that. Store the original string separately if you need it.
 - `int_to_ipv6(0)` returns `::` and `int_to_ipv6(1)` returns `::1`.
 - Integers outside `[0, 2**128 - 1]` raise `IPv6FormatError`, as do
   malformed strings.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
